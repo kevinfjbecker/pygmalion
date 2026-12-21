@@ -1,0 +1,17 @@
+[project]
+name = "pygmalion"
+version = "0.1.0"
+description = "A local, offline CPU-only voice Chatbot and companion progressive Python tutorial series."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra -m 'not integration'"
+markers = [
+    "integration: marks tests requiring real audio hardware, downloaded models, or a live llama-server (deselected by default)",
+]
+testpaths = [
+    "tests",
+]

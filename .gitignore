@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Pygmalion local artifacts
+models/
+sessions/
+config.toml
+*.gguf
+*.onnx
+*.onnx.json

@@ -1,0 +1,8 @@
+# Minimal core dependencies for Pygmalion Lessons and the local voice Chatbot.
+# CPU-only, offline-first — no GPU frameworks or heavy UI libraries required.
+sounddevice>=0.4.6   # Microphone capture and speaker playback
+soundfile>=0.12.1    # Reading and writing WAV audio files
+vosk>=0.3.45         # Offline speech-to-text (STT)
+requests>=2.31.0     # HTTP client for llama-server (OpenAI-compatible API)
+piper-tts>=1.2.0     # Offline neural text-to-speech (TTS)
+pytest>=8.0.0        # Offline test runner
