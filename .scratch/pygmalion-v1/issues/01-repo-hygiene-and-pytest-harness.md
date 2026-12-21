@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-- [ ] `.gitignore` excludes downloaded model files, persisted **Session** JSON files, local TOML config, Python virtual environments, and cache artifacts
-- [ ] Project metadata configures `pytest` for Python 3.11+ with a registered `integration` marker excluded from the default test run
-- [ ] Learner requirements list the minimal core dependencies (`sounddevice`, `soundfile`, Vosk, `requests`, Piper, `pytest`) with no GPU or heavy UI frameworks
-- [ ] Running `pytest` in a fresh environment passes cleanly with zero hardware or downloaded models
+- [x] `.gitignore` excludes downloaded model files, persisted **Session** JSON files, local TOML config, Python virtual environments, and cache artifacts
+- [x] Project metadata configures `pytest` for Python 3.11+ with a registered `integration` marker excluded from the default test run
+- [x] Learner requirements list the minimal core dependencies (`sounddevice`, `soundfile`, Vosk, `requests`, Piper, `pytest`) with no GPU or heavy UI frameworks
+- [x] Running `pytest` in a fresh environment passes cleanly with zero hardware or downloaded models

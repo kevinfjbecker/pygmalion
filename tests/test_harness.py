@@ -9,6 +9,9 @@ def test_python_version_meets_minimum() -> None:
     assert sys.version_info >= (3, 11)
 
 
-@pytest.mark.integration
-def test_integration_marker_excluded_by_default() -> None:
-    pytest.fail("Integration tests must not run in the default offline pytest run.")
+def test_integration_marker_is_registered_and_excluded_by_default(
+    pytestconfig: pytest.Config,
+) -> None:
+    markers = pytestconfig.getini("markers")
+    assert any(marker.startswith("integration:") for marker in markers)
+    assert "not integration" in pytestconfig.getoption("markexpr")
