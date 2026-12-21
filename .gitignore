@@ -223,7 +223,16 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Pygmalion local artifacts
-models/
+models/*
+!models/vosk/
+!models/llm/
+!models/piper/
+models/vosk/*
+!models/vosk/.gitkeep
+models/llm/*
+!models/llm/.gitkeep
+models/piper/*
+!models/piper/.gitkeep
 sessions/
 config.toml
 *.gguf
