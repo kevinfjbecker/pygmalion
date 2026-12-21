@@ -156,7 +156,7 @@ Confirm:
 
 ### Check Vosk and Piper Load in Python
 
-With your virtual environment active:
+With your virtual environment active (with `requirements.txt` installed, including `vosk` and `piper-tts`):
 
 ```bash
 python -c "from vosk import Model; Model('models/vosk/vosk-model-small-en-us-0.15'); print('Vosk OK')"
