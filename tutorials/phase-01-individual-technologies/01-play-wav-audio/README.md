@@ -28,10 +28,10 @@ From the repository root, activate your virtual environment and install the audi
 sudo apt-get update && sudo apt-get install -y libportaudio2 libsndfile1
 python3 -m venv .venv
 source .venv/bin/activate
-pip install sounddevice soundfile pytest
+pip install -r requirements.txt
 ```
 
-> **Windows note:** Run commands inside WSL (as shown above) so they match the rest of the series. If you run native Windows Python instead, `pip install sounddevice soundfile pytest` bundles the needed binaries without `apt-get`.
+> **Windows note:** Run commands inside WSL (as shown above) so they match the rest of the series. If you run native Windows Python instead, `pip install -r requirements.txt` bundles the needed audio binaries without `apt-get`.
 
 ## Folder layout
 
@@ -77,7 +77,7 @@ def read_wav_file(path: Path) -> tuple[Any, int]:
 
 ```bash
 python -c "import math, struct, wave; r=16000; f=wave.open('beep.wav','w'); f.setnchannels(1); f.setsampwidth(2); f.setframerate(r); f.writeframes(b''.join(struct.pack('<h', int(12000*math.sin(2*math.pi*440*i/r))) for i in range(r))); f.close()"
-python -c "import sys; sys.path.insert(0, 'tutorials/phase-01-individual-technologies/01-play-wav-audio/starter'); import play_wav; s, r = play_wav.read_wav_file('beep.wav'); print(len(s), 'samples at', r, 'Hz')"
+python -c "import sys; from pathlib import Path; sys.path.insert(0, 'tutorials/phase-01-individual-technologies/01-play-wav-audio/starter'); import play_wav; s, r = play_wav.read_wav_file(Path('beep.wav')); print(len(s), 'samples at', r, 'Hz')"
 ```
 
 You should see:
@@ -104,7 +104,7 @@ def play_with_sounddevice(samples: Any, sample_rate: int) -> None:
 **Checkpoint 2 check:** Run the two functions together on `beep.wav`:
 
 ```bash
-python -c "import sys; sys.path.insert(0, 'tutorials/phase-01-individual-technologies/01-play-wav-audio/starter'); import play_wav; s, r = play_wav.read_wav_file('beep.wav'); play_wav.play_with_sounddevice(s, r); print('Playback finished.')"
+python -c "import sys; from pathlib import Path; sys.path.insert(0, 'tutorials/phase-01-individual-technologies/01-play-wav-audio/starter'); import play_wav; s, r = play_wav.read_wav_file(Path('beep.wav')); play_wav.play_with_sounddevice(s, r); print('Playback finished.')"
 ```
 
 You should hear a short 1-second tone followed by `Playback finished.`.
@@ -205,3 +205,9 @@ pytest tutorials/phase-01-individual-technologies/01-play-wav-audio/tests/test_p
 ```
 
 These tests use fake `reader` and `player` functions so they pass on any machine without speakers or PortAudio.
+
+To run the same tests against your own `starter/play_wav.py` as you work through the **Checkpoints**, set `LESSON_TARGET=starter`:
+
+```bash
+LESSON_TARGET=starter pytest tutorials/phase-01-individual-technologies/01-play-wav-audio/tests/test_play_wav.py
+```
