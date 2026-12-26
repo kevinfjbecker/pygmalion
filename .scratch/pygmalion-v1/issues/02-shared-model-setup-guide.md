@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-- [ ] Shared model subdirectories exist for speech-to-text (Vosk), language model (quantized GGUF for `llama-server`), and text-to-speech (Piper)
-- [ ] Setup documentation explains exact recommended lightweight models (~1.5B 4-bit quantized LLM, small Vosk model, lightweight Piper voice)
-- [ ] Instructions cover Linux as the primary reference OS with concise Windows setup callouts, including starting `llama-server` locally
-- [ ] Offline verification steps show how to confirm each model is present without an internet connection
+- [x] Shared model subdirectories exist for speech-to-text (Vosk), language model (quantized GGUF for `llama-server`), and text-to-speech (Piper)
+- [x] Setup documentation explains exact recommended lightweight models (~1.5B 4-bit quantized LLM, small Vosk model, lightweight Piper voice)
+- [x] Instructions cover Linux as the primary reference OS with concise Windows setup callouts, including starting `llama-server` locally
+- [x] Offline verification steps show how to confirm each model is present without an internet connection
