@@ -6,7 +6,7 @@
 
 **Status:** ready-for-agent
 
-- [ ] **Lesson** guide covers objective, short audio playback concept, install steps, inline runnable **Checkpoints**, practical exercise, and manual verification test
-- [ ] **Starter** is runnable without syntax errors and gives learners a clean entry point
-- [ ] **Solution** plays a WAV file through an injectable audio playback boundary and passes all offline `pytest` checks using a fake player
-- [ ] Code snippets in the **Lesson** guide match the tested **Solution**
+- [x] **Lesson** guide covers objective, short audio playback concept, install steps, inline runnable **Checkpoints**, practical exercise, and manual verification test
+- [x] **Starter** is runnable without syntax errors and gives learners a clean entry point
+- [x] **Solution** plays a WAV file through an injectable audio playback boundary and passes all offline `pytest` checks using a fake player
+- [x] Code snippets in the **Lesson** guide match the tested **Solution**
